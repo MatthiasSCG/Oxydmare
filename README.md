@@ -2,9 +2,9 @@
 
 **[Jetzt im Browser spielen](https://matthiasscg.github.io/Oxydmare/)**, ohne Installation und ohne Anmeldung.
 
-Wer lieber ohne Internet spielt, öffnet die Datei [`docs/index.html`](docs/index.html) hier auf GitHub, lädt sie dort über den Knopf zum Herunterladen („Download raw file“) und startet sie per Doppelklick. Sie enthält das ganze Spiel.
+Wer lieber ohne Internet spielt, lädt die Datei [`Oxydmare.html`](https://github.com/MatthiasSCG/Oxydmare/releases/latest/download/Oxydmare.html) herunter und startet sie per Doppelklick. Sie enthält das ganze Spiel. Alle Fassungen mit ihren Änderungen stehen unter [Releases](https://github.com/MatthiasSCG/Oxydmare/releases).
 
-> **In English:** Oxydmare is a calm 3D puzzle and dexterity game set in the deep sea, styled in black and gold. You steer a floating pearl through 30 chambers and wake pairs of matching shells to bring the oxygen back. Play it [in your browser](https://matthiasscg.github.io/Oxydmare/) with mouse, trackball, keyboard or gamepad, or download the single file [`docs/index.html`](docs/index.html) and play offline. The game, its source code and its comments are in German. Released under the MIT License.
+> **In English:** Oxydmare is a calm 3D puzzle and dexterity game set in the deep sea, styled in black and gold. You steer a floating pearl through 30 chambers and wake pairs of matching shells to bring the oxygen back. Play it [in your browser](https://matthiasscg.github.io/Oxydmare/) with mouse, trackball, keyboard or gamepad, or download the single file [`Oxydmare.html`](https://github.com/MatthiasSCG/Oxydmare/releases/latest/download/Oxydmare.html) and play offline. The game, its source code and its comments are in German. Released under the MIT License.
 
 ## Worum es geht
 
@@ -73,6 +73,7 @@ Die Browsertests starten absichtlich nur im Container, weil das Spiel den Mausze
 | `kammern/` | die 30 Kammern und die Kapitel als JSON |
 | `tests/` | Logiktests und Browsertests |
 | `docs/` | die fertige Spieldatei, zugleich die Seite zum Spielen |
+| `Versionen.md` | alle Fassungen mit ihren Änderungen |
 
 Quellcode und Kommentare sind deutsch. Angaben wie „T184“, „E54“, „F05-S04/AK1“, „Befund M8“ oder „Lernlog L013“ in Kommentaren und Testnamen verweisen auf das interne Projektprotokoll, das nicht veröffentlicht ist. Das gilt auch für Konzepte wie „Elementkatalog“, „Kammergestaltung“ und „Editorkonzept“. Zum Verständnis des Codes sind sie nicht nötig.
 

@@ -1,7 +1,7 @@
 // Zentrale Konstanten des Spiels. Der Spielname steht nur hier.
 
 export const SPIELNAME = "Oxydmare";
-export const VERSION = "0.1.0";
+export const VERSION = "1.0.0";
 
 /**
  * Spielfassung (F05-S06, T164): Die Auslieferung zeigt keine

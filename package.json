@@ -1,6 +1,6 @@
 {
   "name": "oxydmare",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Oxydmare: 3D-Geschicklichkeits- und Rätselspiel in der Tiefsee",
   "type": "module",
