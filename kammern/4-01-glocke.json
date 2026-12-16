@@ -1,0 +1,15 @@
+{
+  "name": "Kammer der Glocke",
+  "beschreibung": "Einführung der Glasglocke: Auf einem niedrigen Riff direkt vor dem Start steht eine Glocke über einer Muschel, eine zweite steht hinten rechts am Boden. Sanft angestoßen heben sie sich; zu schnell springen sie und heilen nach drei Sekunden. Gefahrlos.",
+  "raum": [-12, 0, -12, 12, 8, 12],
+  "start": [0, 2, 3],
+  "hindernisse": [[-3, 0, -5, 3, 1.5, -2]],
+  "muscheln": [
+    { "auf": [0, 1.5, -3.5], "glocke": true },
+    { "auf": [8, 0, -8], "glocke": true },
+    { "auf": [-8, 0, -8] },
+    { "wand": [-12, 3, 0], "richtung": [1, 0, 0] },
+    { "unter": [6, 8, -2] },
+    { "auf": [-6, 0, 6] }
+  ]
+}

@@ -1,0 +1,10 @@
+# Einheitliche Zeilenenden (LF) für alle Textdateien
+* text=auto eol=lf
+
+# Binärdateien nicht anfassen
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary
+*.ogg binary
+*.mp3 binary

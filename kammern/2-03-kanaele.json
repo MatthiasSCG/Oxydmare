@@ -1,0 +1,31 @@
+{
+  "name": "Kammer der Kanäle",
+  "beschreibung": "Verbinden: Ein Oberdeck über der hinteren Hälfte ist nur durch Röhren zu erreichen. Links trägt eine Röhre hinauf, oben treibt eine Strömung nach rechts, rechts führt eine Röhre wieder hinunter. Fünf Muscheln liegen oben, drei unten.",
+  "raum": [-14, 0, -16, 14, 14, 12],
+  "start": [0, 2, 5],
+  "hindernisse": [
+    [-14, 7, -16, 14, 7.5, -11.4],
+    [-14, 7, -8.6, 14, 7.5, -4],
+    [-14, 7, -11.4, -11.4, 7.5, -8.6],
+    [-8.6, 7, -11.4, 8.6, 7.5, -8.6],
+    [11.4, 7, -11.4, 14, 7.5, -8.6],
+    [-14, 7.5, -4.4, 14, 14, -4]
+  ],
+  "roehren": [
+    { "von": [-10, 2, -10], "nach": [-10, 10, -10] },
+    { "von": [10, 10, -10], "nach": [10, 2, -10] }
+  ],
+  "stroemungen": [
+    { "bereich": [-7, 7.5, -16, 7, 14, -4.4], "richtung": [1, 0, 0], "staerke": 3 }
+  ],
+  "muscheln": [
+    { "auf": [-4, 7.5, -14] },
+    { "auf": [4, 7.5, -7] },
+    { "wand": [0, 11, -16], "richtung": [0, 0, 1] },
+    { "unter": [-3, 14, -9] },
+    { "wand": [14, 11, -14], "richtung": [-1, 0, 0] },
+    { "auf": [-6, 0, 0] },
+    { "auf": [6, 0, 0] },
+    { "auf": [0, 0, -12] }
+  ]
+}

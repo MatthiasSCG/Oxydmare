@@ -1,0 +1,4 @@
+# Das Abbild braucht nur die Paketlisten (Werkzeuge/container/Dockerfile).
+*
+!package.json
+!package-lock.json

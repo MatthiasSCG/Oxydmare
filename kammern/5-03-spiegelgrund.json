@@ -1,0 +1,29 @@
+{
+  "name": "Spiegelgrund",
+  "beschreibung": "Stein und Licht verbunden: Ein leerer Lichtsockel steht rechts auf einem Riff. Mit dem Leuchtstein vom Riff links vorn eingesetzt, sendet er einen Strahl quer durch die Kammer auf eine zugeklappte Spiegelmuschel links; aufgeklappt lenkt sie ihn auf eine zweite, offene, und die in das Lichtauge vor der Querwand. Das Auge öffnet das Tor. Seitenverkehrt zum Meisterstück Lichtgrund gebaut, damit beide vom Start aus verschieden wirken (T160).",
+  "raum": [-14, 0, -16, 14, 9, 12],
+  "start": [0, 2, 5],
+  "hindernisse": [
+    [-14, 0, -4.3, -1.5, 9, -3.7],
+    [1.5, 0, -4.3, 14, 9, -3.7],
+    [-1.5, 4, -4.3, 1.5, 9, -3.7],
+    [9, 0, 1, 11, 1.5, 3],
+    [-5.5, 0, -1, -3.5, 1.2, 1]
+  ],
+  "tore": [{ "bereich": [-1.5, 0, -4.3, 1.5, 4, -3.7] }],
+  "steine": [[-4.5, 2, 0]],
+  "sockel": [{ "mitte": [10, 2, 2], "richtung": [-1, 0, 0] }],
+  "spiegel": [
+    { "mitte": [-8, 2, 2], "normale": [1, 0, -1], "offen": false },
+    { "mitte": [-8, 2, -2.5], "normale": [1, 0, 1] }
+  ],
+  "augen": [{ "mitte": [-3.5, 2, -2.5], "tor": 0 }],
+  "muscheln": [
+    { "auf": [8, 0, 9] },
+    { "auf": [6, 0, -1] },
+    { "wand": [-14, 3, 0], "richtung": [1, 0, 0] },
+    { "auf": [9, 0, -12] },
+    { "auf": [-8, 0, -12] },
+    { "unter": [0, 9, -10] }
+  ]
+}

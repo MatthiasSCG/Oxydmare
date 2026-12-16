@@ -1,0 +1,10 @@
+*.md
+node_modules/
+dist/
+docs/
+coverage/
+test-results/
+playwright-report/
+package-lock.json
+Werkzeuge/
+.vitest/

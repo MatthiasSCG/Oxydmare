@@ -1,0 +1,31 @@
+{
+  "name": "Kammer der Umwege",
+  "beschreibung": "Gewöhnlicher Schalter und Wechselschalter zusammen: Der Schalter im Süden öffnet das Tor nach Nordwest. Dort schließt ein Wechselschalter dieses Tor und öffnet zugleich das Tor nach Nordost. Zurück geht es über denselben Wechselschalter.",
+  "raum": [-14, 0, -16, 14, 8, 12],
+  "start": [0, 2, 4],
+  "hindernisse": [
+    [-14, 0, -2.5, -9, 8, -1.5],
+    [-6, 0, -2.5, 14, 8, -1.5],
+    [-9, 4, -2.5, -6, 8, -1.5],
+    [-0.5, 0, -16, 0.5, 8, -10],
+    [-0.5, 0, -7, 0.5, 8, -2.5],
+    [-0.5, 4, -10, 0.5, 8, -7],
+    [-5, 0, 0, -3, 2, 2]
+  ],
+  "tore": [
+    { "bereich": [-9, 0, -2.5, -6, 4, -1.5] },
+    { "bereich": [-0.5, 0, -10, 0.5, 4, -7] }
+  ],
+  "schalter": [
+    { "auf": [-4, 2, 1], "tor": 0 },
+    { "auf": [-10, 0, -12], "wechselt": [0, 1] }
+  ],
+  "muscheln": [
+    { "auf": [8, 0, 4] },
+    { "auf": [-5, 0, -14] },
+    { "unter": [-7, 8, -6] },
+    { "auf": [7, 0, -12] },
+    { "unter": [6, 8, -5] },
+    { "wand": [0.5, 2, -13], "richtung": [1, 0, 0] }
+  ]
+}

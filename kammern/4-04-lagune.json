@@ -1,0 +1,21 @@
+{
+  "name": "Kammer der Lagune",
+  "beschreibung": "Atempause: eine offene Lagune mit drei Riffen, Muscheln auf den Riffen, am Boden und an den Wänden. Nur eine Glocke auf dem mittleren Riff, keine Trübe. Fokus auf das Merken.",
+  "raum": [-14, 0, -14, 14, 9, 12],
+  "start": [0, 2, 3],
+  "hindernisse": [
+    [-10, 0, -10, -6, 3, -6],
+    [6, 0, -10, 10, 4, -6],
+    [-2, 0, -6, 2, 2, -3]
+  ],
+  "muscheln": [
+    { "auf": [-8, 3, -8] },
+    { "auf": [8, 4, -8] },
+    { "auf": [0, 2, -4.5], "glocke": true },
+    { "auf": [-11, 0, 5] },
+    { "auf": [11, 0, 5] },
+    { "unter": [0, 9, -10] },
+    { "wand": [-14, 4, -2], "richtung": [1, 0, 0] },
+    { "wand": [14, 4, -2], "richtung": [-1, 0, 0] }
+  ]
+}

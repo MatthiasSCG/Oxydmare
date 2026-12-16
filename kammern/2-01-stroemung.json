@@ -1,0 +1,25 @@
+{
+  "name": "Kammer der Strömung",
+  "beschreibung": "Einführung der Strömung: ein breiter Strom quer durch die Mitte trennt vorn und hinten, ein aufsteigender Strom trägt zu einem Sims.",
+  "raum": [-14, 0, -14, 14, 8, 14],
+  "start": [0, 2, 6],
+  "hindernisse": [
+    [8, 5, -14, 14, 5.5, -11],
+    [-11, 0, -9, -5, 2.5, -8.4],
+    [5, 0, -9, 7, 2.5, -8.4]
+  ],
+  "stroemungen": [
+    { "bereich": [-14, 0, -3, 14, 8, 3], "richtung": [1, 0, 0], "staerke": 3 },
+    { "bereich": [8, 0, -11, 12, 8, -7], "richtung": [0, 1, 0], "staerke": 4 }
+  ],
+  "muscheln": [
+    { "auf": [-8, 0, 8] },
+    { "auf": [8, 0, 8] },
+    { "wand": [14, 2, 0], "richtung": [-1, 0, 0] },
+    { "wand": [-14, 4, 0], "richtung": [1, 0, 0] },
+    { "auf": [-8, 0, -11] },
+    { "auf": [0, 0, -11] },
+    { "auf": [11, 5.5, -12.5] },
+    { "unter": [-6, 8, -6] }
+  ]
+}

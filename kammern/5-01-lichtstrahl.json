@@ -1,0 +1,24 @@
+{
+  "name": "Kammer des Lichts",
+  "beschreibung": "Einführung von Lichtstrahl, Spiegelmuschel und Lichtauge: Eine Leuchtqualle an der linken Wand sendet ihren Strahl quer vor dem Start durch die Kammer auf eine zugeklappte Spiegelmuschel. Aufgeklappt lenkt sie das Licht in ein Lichtauge, das das Tor in der Querwand öffnet. Gefahrlos, alles vom Start aus sichtbar.",
+  "raum": [-12, 0, -16, 12, 8, 12],
+  "start": [0, 2, 5],
+  "hindernisse": [
+    [-12, 0, -4.3, -1.5, 8, -3.7],
+    [1.5, 0, -4.3, 12, 8, -3.7],
+    [-1.5, 4, -4.3, 1.5, 8, -3.7],
+    [5, 0, -0.8, 7, 1.2, 0.8]
+  ],
+  "tore": [{ "bereich": [-1.5, 0, -4.3, 1.5, 4, -3.7] }],
+  "licht": [{ "quelle": [-11.5, 2, 0], "richtung": [1, 0, 0] }],
+  "spiegel": [{ "mitte": [6, 2, 0], "normale": [-1, 0, -1], "offen": false }],
+  "augen": [{ "mitte": [6, 2, -2.6], "tor": 0 }],
+  "muscheln": [
+    { "auf": [-8, 0, 8] },
+    { "auf": [-7, 0, -1.5] },
+    { "wand": [12, 3, 6], "richtung": [-1, 0, 0] },
+    { "auf": [-6, 0, -12] },
+    { "auf": [6, 0, -12] },
+    { "unter": [0, 8, -10] }
+  ]
+}

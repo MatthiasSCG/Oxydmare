@@ -1,0 +1,885 @@
+:root {
+  /* Gemeinsame Gestaltungswerte aller Anzeigen (F03-S04/AK2) */
+  --schwarz: #050505;
+  --gold: #c9a24a;
+  --gold-hell: #ecd28c;
+  --text: #e8e2d0;
+  /* Halbdurchsichtige Fläche für Tafeln, Menü und Anzeigen */
+  --flaeche: rgba(4, 6, 8, 0.78);
+  --flaeche-dicht: rgba(6, 7, 7, 0.9);
+  --rand: rgba(201, 162, 74, 0.45);
+  --rand-zart: rgba(201, 162, 74, 0.3);
+  --hover: rgba(201, 162, 74, 0.15);
+  --schrift: "Segoe UI", system-ui, sans-serif;
+  --schrift-titel: "Segoe UI Light", "Segoe UI", system-ui, sans-serif;
+  --radius: 3px;
+  --ueberblendung: 0.6s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--schwarz);
+  color: var(--text);
+  font-family: var(--schrift);
+}
+
+#leinwand {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Spiel mit dem Gamepad ohne Zeigerfang: Mauszeiger ausgeblendet (F01-S09/AK6). */
+body[data-gamepad-spiel] #leinwand {
+  cursor: none;
+}
+
+#oberflaeche {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tafel {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--flaeche);
+  pointer-events: auto;
+  cursor: pointer;
+  text-align: center;
+}
+
+.tafel[hidden] {
+  display: none;
+}
+
+.tafel h1 {
+  margin: 0;
+  font-weight: 300;
+  font-family: var(--schrift-titel);
+  font-size: 3.2rem;
+  letter-spacing: 0.35em;
+  /* Ausgleich des Zeichenabstands nach dem letzten Buchstaben */
+  padding-left: 0.35em;
+  color: var(--gold-hell);
+}
+
+.tafel-hinweis {
+  margin: 0 0 1.5rem;
+  color: var(--text);
+  opacity: 0.8;
+}
+
+.einstellungsfeld {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(380px, 92vw);
+  overflow-y: auto;
+  padding: 0.8rem 1rem 1.2rem;
+  background: var(--flaeche-dicht);
+  border-left: 1px solid var(--rand);
+  pointer-events: auto;
+  font-size: 0.85rem;
+  z-index: 10;
+  cursor: default;
+}
+
+.einstellungsfeld[hidden] {
+  display: none;
+}
+
+.einstellungsfeld header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.einstellungsfeld h2 {
+  margin: 0 0 0.4rem;
+  font-weight: 400;
+  font-size: 1.1rem;
+  color: var(--gold-hell);
+}
+
+.einstellungsfeld header span {
+  opacity: 0.6;
+}
+
+.einstellungsfeld fieldset {
+  border: none;
+  border-top: 1px solid var(--rand-zart);
+  margin: 0.6rem 0 0;
+  padding: 0.4rem 0 0;
+}
+
+.einstellungsfeld legend {
+  color: var(--gold);
+  padding-right: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+}
+
+.einstellungsfeld .zeile {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr 4.6rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.15rem 0;
+}
+
+.einstellungsfeld input[type="range"] {
+  width: 100%;
+  accent-color: var(--gold);
+}
+
+.einstellungsfeld input[type="checkbox"] {
+  justify-self: start;
+  accent-color: var(--gold);
+}
+
+.einstellungsfeld output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
+.einstellungsfeld output.geaendert {
+  color: var(--gold-hell);
+  opacity: 1;
+}
+
+.einstellungsfeld .knoepfe {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.einstellungsfeld button {
+  flex: 1;
+  padding: 0.45rem 0.4rem;
+  background: transparent;
+  color: var(--gold-hell);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  font: inherit;
+  cursor: pointer;
+}
+
+.einstellungsfeld button:hover {
+  background: var(--hover);
+}
+
+.einstellungsfeld .meldung {
+  min-height: 1.2em;
+  margin: 0.6rem 0 0;
+  color: var(--gold-hell);
+}
+
+.einstellungsfeld .ausweich {
+  width: 100%;
+  height: 9rem;
+  margin-top: 0.4rem;
+  background: #000;
+  color: var(--text);
+  border: 1px solid rgba(201, 162, 74, 0.4);
+  font-family: Consolas, monospace;
+  font-size: 0.75rem;
+}
+
+.einstellungsfeld .ausweich[hidden] {
+  display: none;
+}
+
+.hilfe {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  padding: 0.7rem 1rem 0.8rem;
+  background: var(--flaeche-dicht);
+  border: 1px solid var(--rand);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+}
+
+.hilfe[hidden] {
+  display: none;
+}
+
+.hilfe h2 {
+  margin: 0 0 0.4rem;
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--gold-hell);
+}
+
+.belegung {
+  border-collapse: collapse;
+  text-align: left;
+}
+
+/* Mit erkanntem Gamepad dessen Belegung statt der Tastatur (F01-S09/AK8). */
+.belegung-gamepad,
+body[data-gamepad] .belegung-tastatur,
+body[data-gamepad] .tafel-gamepad-hinweis {
+  display: none;
+}
+
+body[data-gamepad] .belegung-gamepad {
+  display: table;
+}
+
+.belegung td {
+  padding: 0.12rem 0.6rem 0.12rem 0;
+}
+
+.belegung td:first-child {
+  color: var(--gold-hell);
+  white-space: nowrap;
+}
+
+.tafel .belegung {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+/* Hinweis auf das Gamepad unter der Tastaturbelegung (F01-S09/AK8, T259). */
+.tafel-gamepad-hinweis {
+  max-width: 26rem;
+  margin: 0.8rem auto 0;
+  font-size: 0.85rem;
+  color: var(--gold-hell);
+  opacity: 0.85;
+}
+
+.bildrate {
+  margin-left: auto;
+  margin-right: 0.8rem;
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.fortschritt {
+  position: fixed;
+  top: 0.9rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.35rem 0.9rem;
+  background: var(--flaeche);
+  border: 1px solid var(--rand-zart);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--gold-hell);
+}
+
+.fortschritt[hidden] {
+  display: none;
+}
+
+.fortschritt .punkte {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.fortschritt .punkt {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+}
+
+.fortschritt .punkt.voll {
+  background: var(--gold-hell);
+  border-color: var(--gold-hell);
+  box-shadow: 0 0 6px var(--gold);
+}
+
+.menue {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: var(--flaeche);
+  pointer-events: auto;
+  z-index: 5;
+}
+
+.menue[hidden],
+.menue-seite[hidden],
+.menue-hinweis[hidden] {
+  display: none;
+}
+
+.menue h1 {
+  margin: 0 0 0.6rem;
+  font-weight: 300;
+  font-family: var(--schrift-titel);
+  font-size: 2.2rem;
+  letter-spacing: 0.3em;
+  padding-left: 0.3em;
+  color: var(--gold-hell);
+}
+
+.menue-hinweis {
+  max-width: 28rem;
+  margin: 0;
+  text-align: center;
+  color: var(--text);
+}
+
+.menue-seite {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  min-width: 18rem;
+}
+
+.menue button,
+.werkstatt button {
+  padding: 0.6rem 1.2rem;
+  background: transparent;
+  color: var(--gold-hell);
+  border: 1px solid var(--rand);
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+.menue button:hover,
+.menue button:focus-visible,
+.werkstatt button:hover,
+.werkstatt button:focus-visible {
+  background: var(--hover);
+  border-color: var(--gold-hell);
+  outline: none;
+}
+
+/* Deutlich sichtbarer Fokus für die Tastaturbedienung (F05-S05/AK3, T159):
+   goldener Rahmen statt nur eines schwachen Schimmers; auch für Regler und
+   Kontrollkästchen, deren Standardrahmen auf Schwarz kaum zu sehen wäre. */
+.menue button:focus-visible,
+.abschluss button:focus-visible,
+.menue input:focus-visible,
+.werkstatt button:focus-visible,
+.werkstatt textarea:focus-visible {
+  outline: 2px solid var(--gold-hell);
+  outline-offset: 3px;
+}
+
+/* Bedienung mit dem Gamepad (F01-S09/AK4): Fokus aus dem Skript zeigt der
+   Browser nach einem Mausklick nicht als „sichtbar“ an; hier gilt deshalb
+   jeder Fokus als sichtbar. */
+body[data-gamepad-bedienung] .menue button:focus,
+body[data-gamepad-bedienung] .abschluss button:focus,
+body[data-gamepad-bedienung] .menue input:focus {
+  background: var(--hover);
+  border-color: var(--gold-hell);
+  outline: 2px solid var(--gold-hell);
+  outline-offset: 3px;
+}
+
+.menue .belegung {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.menue-einstellungen {
+  min-width: 26rem;
+}
+
+/* Seiten zum Belegen von Tastatur und Gamepad (F01-S10). Kleinere Knöpfe,
+   damit zehn Zeilen bei 1280 × 720 ins Bild passen. */
+.belegung-raster {
+  display: grid;
+  grid-template-columns: 13rem 9rem 9rem;
+  gap: 0.3rem 0.6rem;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.belegung-raster-pad {
+  grid-template-columns: 13rem 18.6rem;
+}
+
+.menue .belegung-raster button {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.9rem;
+}
+
+.menue .belegung-raster button.wartet {
+  background: var(--hover);
+  border-color: var(--gold-hell);
+}
+
+.belegung-anleitung,
+.belegung-meldung {
+  max-width: 32rem;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.belegung-meldung {
+  min-height: 1.3em;
+  color: var(--gold-hell);
+}
+
+.menue-zeile {
+  display: grid;
+  grid-template-columns: 11rem 1fr 5rem;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.9rem;
+}
+
+.menue-zeile input[type="range"] {
+  width: 100%;
+  accent-color: var(--gold);
+}
+
+.menue-zeile input[type="checkbox"] {
+  justify-self: start;
+  accent-color: var(--gold);
+}
+
+.menue-zeile output {
+  text-align: right;
+  color: var(--gold-hell);
+  font-variant-numeric: tabular-nums;
+}
+
+.menue-knoepfe {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+.menue-knoepfe button {
+  flex: 1;
+}
+
+/* Anzeigen treten zurück, wenn sie nicht gebraucht werden (F03-S04/AK1). */
+.fortschritt {
+  transition: opacity var(--ueberblendung);
+}
+
+.fortschritt.ruhend {
+  opacity: 0;
+}
+
+.tafel,
+.menue {
+  animation: einblenden 0.35s ease;
+}
+
+@keyframes einblenden {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Fortschritt und Hilfe liegen über dem Pausenmenü (Befund N2, Phase 3). */
+.fortschritt,
+.hilfe {
+  z-index: 6;
+}
+
+/* Kammerauswahl (F04-S01/AK3) */
+.menue-kammern {
+  min-width: 24rem;
+}
+
+.menue-eigene {
+  min-width: 40rem;
+}
+
+/* Werkstatt (F07-S02): rechts der Kammertext, links bleibt der Raum frei. */
+.werkstatt {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(34rem, 42vw);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  box-sizing: border-box;
+  background: var(--flaeche-dicht);
+  border-left: 1px solid var(--rand);
+  color: var(--text);
+  z-index: 5;
+  overflow-y: auto;
+  /* Rollt das Feld bei kleinem Fenster, bleibt der Fokusrahmen eines Knopfs
+     am Rand ganz sichtbar (F05-S05/AK3; Barrieretest nach T236). */
+  scroll-padding: 0.5rem;
+  pointer-events: auto;
+}
+
+.werkstatt[hidden],
+.werkstatt-hilfe[hidden] {
+  display: none;
+}
+
+.werkstatt h1 {
+  margin: 0;
+  font-weight: 300;
+  font-family: var(--schrift-titel);
+  letter-spacing: 0.2em;
+  color: var(--gold-hell);
+}
+
+.werkstatt-bedienung,
+.werkstatt-zustand,
+.werkstatt-koordinaten {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+/* Werkzeugleiste des Editors (F07-S04, T229): das gewählte Werkzeug ist
+   gefüllt und fett, also auch ohne Farbe erkennbar (F05-S05). */
+.werkstatt-werkzeuge {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* Seit T231 alle 16 Werkzeuge: schmal, damit das Feld in 720 Bildpunkte passt. */
+.werkstatt .werkstatt-werkzeuge {
+  gap: 0.3rem;
+}
+
+.werkstatt .werkstatt-werkzeuge button {
+  padding: 0.2rem 0.45rem;
+  font-size: 0.8rem;
+  letter-spacing: 0;
+}
+
+/* Eigenschaftsfeld (F07-S04/AK4, T234): eine Zeile mit den Werten des
+   gewählten Elements, dunkel wie das Textfeld, mit goldenem Fokusrahmen. */
+.werkstatt-eigenschaften {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.werkstatt-eigenschaften[hidden] {
+  display: none;
+}
+
+.werkstatt-eigenschaften input,
+.werkstatt-eigenschaften select {
+  font: inherit;
+  color: var(--text);
+  background: #000;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 0.1rem 0.3rem;
+}
+
+.werkstatt-eigenschaften input[type="number"] {
+  width: 4.5rem;
+}
+
+.werkstatt-eigenschaften input:focus-visible,
+.werkstatt-eigenschaften select:focus-visible {
+  outline: 2px solid var(--gold-hell);
+  outline-offset: 2px;
+}
+
+/* Gesperrte Knöpfe der Werkstatt (Rückgängig ohne Schritt, Freigeben ohne
+   Prüfurteil): blass wie in der Kammerauswahl und gestrichelt umrandet, also
+   auch ohne Farbe erkennbar (T242, F05-S05). */
+.werkstatt button:disabled {
+  opacity: 0.45;
+  border-style: dashed;
+  cursor: default;
+}
+
+.werkstatt button:disabled:hover {
+  background: transparent;
+  border-color: var(--rand);
+}
+
+.werkstatt .werkstatt-werkzeuge button[aria-pressed="true"] {
+  background: var(--gold);
+  border-color: var(--gold-hell);
+  color: #000;
+  font-weight: 600;
+}
+
+.werkstatt-text {
+  flex: 1;
+  /* Seit Werkzeugleiste und Eigenschaftsfeld (T229 bis T234) kleiner, damit das Feld in einem
+     Fenster von 720 Bildpunkten Höhe ohne Rollen Platz hat; es wächst mit. */
+  min-height: 7rem;
+  resize: none;
+  font-family: Consolas, monospace;
+  font-size: 0.85rem;
+  color: var(--text);
+  background: #000;
+  border: 1px solid var(--gold);
+  padding: 0.5rem;
+}
+
+.werkstatt-meldung {
+  margin: 0;
+  color: var(--gold-hell);
+}
+
+.werkstatt-meldung:empty {
+  display: none;
+}
+
+.werkstatt-hilfe table {
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.werkstatt-hilfe td {
+  border-top: 1px solid rgba(201, 162, 74, 0.4);
+  padding: 0.25rem 0.4rem;
+  vertical-align: top;
+}
+
+.werkstatt-hilfe code {
+  color: var(--gold-hell);
+  word-break: break-word;
+}
+
+/* Eigene Kammern (F07-S01): je Zeile Spielen, Umbenennen, Löschen. */
+.eigene-zeile {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.menue .menue-kammerliste .eigene-zeile button {
+  display: block;
+}
+
+.menue .menue-kammerliste .eigene-zeile button[data-aktion="eigene-spielen"] {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+
+.eigene-zeile input {
+  flex: 1;
+  font: inherit;
+  padding: 0.4rem 0.6rem;
+  color: var(--gold-hell);
+  background: #000;
+  border: 1px solid var(--gold);
+}
+
+.eigene-meldung,
+.vorlagen-titel {
+  max-width: 28rem;
+  margin: 0;
+  color: var(--gold-hell);
+}
+
+.eigene-meldung:empty {
+  display: none;
+}
+
+.menue-kammerliste {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 55vh;
+  overflow-y: auto;
+  /* Platz für den Fokusrahmen (2 px plus 3 px Abstand), den die Bildlaufleiste
+     sonst abschneidet; der negative Rand hält die Knöpfe an ihrer Stelle (T171). */
+  padding: 6px;
+  margin: -6px;
+  scroll-padding: 6px;
+}
+
+.menue .menue-kammerliste button {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  align-items: center;
+  gap: 0.7rem;
+  text-align: left;
+}
+
+.menue .menue-kammerliste button.aktuell {
+  border-color: var(--gold-hell);
+}
+
+.menue .menue-kammerliste button:disabled {
+  color: var(--text);
+  opacity: 0.45;
+  cursor: default;
+}
+
+.menue-kapitel {
+  margin: 0.6rem 0 0.1rem;
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.menue-kapitel:first-child {
+  margin-top: 0;
+}
+
+.kammer-nr {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
+.kammer-stand {
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+/* Spielende (F04-S05): eigenes Abschlussbild in Schwarz und Gold. Es blendet
+   langsam ein, der Titel schimmert, goldene Lichtpunkte steigen auf. Bei
+   „Ruhige Kamera“ (data-ruhig) bleibt alles still (AK3). */
+.abschluss {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(48, 36, 10, 0.55),
+    var(--flaeche-dicht) 70%
+  );
+  pointer-events: auto;
+  text-align: center;
+  animation: einblenden 2.5s ease;
+}
+
+.abschluss[hidden] {
+  display: none;
+}
+
+.abschluss h1 {
+  position: relative;
+  margin: 0;
+  font-weight: 300;
+  font-family: var(--schrift-titel);
+  font-size: 3.6rem;
+  letter-spacing: 0.35em;
+  padding-left: 0.35em;
+  color: var(--gold-hell);
+  animation: abschluss-schimmer 4s ease-in-out infinite;
+}
+
+.abschluss-text {
+  position: relative;
+  max-width: 34rem;
+  margin: 0 0 1.5rem;
+  color: var(--text);
+  opacity: 0.85;
+  line-height: 1.5;
+}
+
+.abschluss-knoepfe {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+}
+
+.abschluss button {
+  padding: 0.6rem 1.2rem;
+  background: transparent;
+  color: var(--gold-hell);
+  border: 1px solid var(--rand);
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+.abschluss button:hover,
+.abschluss button:focus-visible {
+  background: var(--hover);
+  border-color: var(--gold-hell);
+}
+
+.abschluss-glanz {
+  position: absolute;
+  inset: -30% 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(2px 2px at 12% 82%, var(--gold-hell), transparent),
+    radial-gradient(1.5px 1.5px at 27% 64%, var(--gold), transparent),
+    radial-gradient(2px 2px at 41% 90%, var(--gold-hell), transparent),
+    radial-gradient(1.5px 1.5px at 58% 72%, var(--gold), transparent),
+    radial-gradient(2px 2px at 73% 86%, var(--gold-hell), transparent),
+    radial-gradient(1.5px 1.5px at 88% 68%, var(--gold), transparent),
+    radial-gradient(1.5px 1.5px at 35% 40%, var(--gold), transparent),
+    radial-gradient(2px 2px at 66% 30%, var(--gold-hell), transparent);
+  animation: abschluss-steigen 14s linear infinite;
+}
+
+.abschluss[data-ruhig] h1,
+.abschluss[data-ruhig] .abschluss-glanz {
+  animation: none;
+}
+
+@keyframes abschluss-schimmer {
+  0%,
+  100% {
+    text-shadow: 0 0 8px rgba(236, 210, 140, 0.2);
+  }
+  50% {
+    text-shadow: 0 0 26px rgba(236, 210, 140, 0.75);
+  }
+}
+
+@keyframes abschluss-steigen {
+  from {
+    transform: translateY(15%);
+  }
+  to {
+    transform: translateY(-15%);
+  }
+}
+
+/* Fünf Knöpfe passen nicht in eine Zeile des Werkstattfelds; ohne Umbruch
+   ragte „Fertig“ über den Rand und sein Fokusrahmen wurde abgeschnitten (T203). */
+.werkstatt .menue-knoepfe {
+  flex-wrap: wrap;
+}

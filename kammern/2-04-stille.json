@@ -1,0 +1,25 @@
+{
+  "name": "Kammer der Strömungsstille",
+  "beschreibung": "Atempause: eine weite, ruhige Halle mit einer sanften Strömung, die nur leicht zur Seite treibt. Fünf Paare liegen weit verteilt, Fokus auf dem Gedächtnis.",
+  "raum": [-18, 0, -18, 18, 8, 13],
+  "start": [0, 2, 5],
+  "hindernisse": [
+    [-10, 0, -10, -8, 4, -8],
+    [8, 0, -10, 10, 4, -8]
+  ],
+  "stroemungen": [
+    { "bereich": [-18, 0, -14, 18, 8, -2], "richtung": [-1, 0, 0], "staerke": 1.5 }
+  ],
+  "muscheln": [
+    { "auf": [-14, 0, 9] },
+    { "auf": [14, 0, 9] },
+    { "auf": [-9, 4, -9] },
+    { "auf": [9, 4, -9] },
+    { "auf": [0, 0, -15] },
+    { "auf": [-14, 0, -15] },
+    { "auf": [14, 0, -15] },
+    { "wand": [-18, 3, 0], "richtung": [1, 0, 0] },
+    { "wand": [18, 3, 0], "richtung": [-1, 0, 0] },
+    { "unter": [0, 8, -6] }
+  ]
+}

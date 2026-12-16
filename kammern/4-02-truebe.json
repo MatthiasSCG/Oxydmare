@@ -1,0 +1,21 @@
+{
+  "name": "Kammer der Trübe",
+  "beschreibung": "Einführung der Dunkelzone: Hinten links liegt trübes Wasser, von außen als graugrüner Block zu sehen. Drei Muscheln darin leuchten erst aus der Nähe. Der Rest der Kammer ist offen und klar.",
+  "raum": [-14, 0, -14, 14, 8, 12],
+  "start": [0, 2, 3],
+  "hindernisse": [
+    [4, 0, -4, 8, 2, -2],
+    [-3, 0, 6, 0, 1.5, 9]
+  ],
+  "dunkelzone": [-14, 0, -14, -4, 8, -4],
+  "muscheln": [
+    { "auf": [-11, 0, -11] },
+    { "wand": [-14, 3, -7], "richtung": [1, 0, 0] },
+    { "unter": [-7, 8, -10] },
+    { "auf": [8, 0, -8] },
+    { "auf": [10, 0, 6] },
+    { "wand": [14, 3, -2], "richtung": [-1, 0, 0] },
+    { "auf": [3, 0, -11] },
+    { "unter": [-6, 8, 4] }
+  ]
+}

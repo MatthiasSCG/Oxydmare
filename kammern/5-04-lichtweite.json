@@ -1,0 +1,29 @@
+{
+  "name": "Lichtweite",
+  "beschreibung": "Atempause: eine weite, flache Lagune ohne Tor. Eine Leuchtqualle zieht ihren Strahl als Wegmarke quer durch die Kammer; sieben Paare liegen verstreut zwischen niedrigen Riffen. Kein neuer Gedanke, Fokus auf das Merken.",
+  "raum": [-16, 0, -16, 16, 8, 14],
+  "start": [0, 2, 7],
+  "hindernisse": [
+    [-10, 0, -4, -6, 1.8, 0],
+    [5, 0, -9, 9, 1.4, -5],
+    [-3, 0, -13, 3, 1, -10],
+    [8, 0, 3, 12, 2, 6]
+  ],
+  "licht": [{ "quelle": [-15.5, 5, -2], "richtung": [1, 0, 0] }],
+  "muscheln": [
+    { "auf": [-8, 1.8, -2] },
+    { "auf": [7, 1.4, -7] },
+    { "auf": [0, 1, -11.5] },
+    { "auf": [10, 2, 4.5] },
+    { "auf": [-12, 0, 8] },
+    { "wand": [16, 3, -12], "richtung": [-1, 0, 0] },
+    { "wand": [-16, 3, -12], "richtung": [1, 0, 0] },
+    { "auf": [3, 0, 3] },
+    { "unter": [-6, 8, 6] },
+    { "auf": [13, 0, -2] },
+    { "auf": [-13, 0, -6] },
+    { "unter": [6, 8, -10] },
+    { "wand": [0, 3, -16], "richtung": [0, 0, 1] },
+    { "auf": [-3, 0, 12] }
+  ]
+}

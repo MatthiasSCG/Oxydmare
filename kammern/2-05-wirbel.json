@@ -1,0 +1,31 @@
+{
+  "name": "Kammer der Wirbel",
+  "beschreibung": "Vertiefen: die Strömung als Wirbel. Zwei Wirbel drehen gegeneinander, in ihrem ruhigen Auge liegt je eine Muschel, die zweite auf einem Sockel. Wer quer hineinstößt, wird abgelenkt; wer mitschwimmt, wird hinausgeschleudert.",
+  "raum": [-16, 0, -18, 16, 12, 13],
+  "start": [0, 3, 6],
+  "hindernisse": [[6, 0, -11, 8, 4, -9]],
+  "wirbel": [
+    { "mitte": [-7, 3, -6], "achse": [0, 1, 0], "radius": 5, "staerke": 6, "laenge": 6 },
+    {
+      "mitte": [7, 6, -10],
+      "achse": [0, -1, 0],
+      "radius": 4.5,
+      "staerke": 7,
+      "laenge": 8
+    }
+  ],
+  "muscheln": [
+    { "auf": [-7, 0, -6] },
+    { "auf": [7, 4, -10] },
+    { "wand": [-16, 4, -6], "richtung": [1, 0, 0] },
+    { "wand": [16, 6, -10], "richtung": [-1, 0, 0] },
+    { "unter": [0, 12, -12] },
+    { "auf": [0, 0, -15] },
+    { "auf": [-12, 0, 6] },
+    { "auf": [12, 0, 6] },
+    { "wand": [0, 5, -18], "richtung": [0, 0, 1] },
+    { "auf": [-12, 0, -14] },
+    { "auf": [12, 0, -15] },
+    { "unter": [-7, 12, -6] }
+  ]
+}

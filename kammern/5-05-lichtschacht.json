@@ -1,0 +1,35 @@
+{
+  "name": "Lichtschacht",
+  "beschreibung": "Licht in der Senkrechten: Eine Leuchtqualle am Boden strahlt nach oben, doch eine Luke im Zwischenboden hält das Licht auf. Der Schalter oben auf dem Zwischenboden öffnet die Luke; dann steigt der Strahl zur Spiegelmuschel unter der Decke und fällt waagrecht ins Lichtauge, das das Tor in der Querwand öffnet.",
+  "raum": [-12, 0, -14, 12, 14, 12],
+  "start": [0, 2, 5],
+  "hindernisse": [
+    [-12, 0, -4.3, -1.5, 14, -3.7],
+    [1.5, 0, -4.3, 12, 14, -3.7],
+    [-1.5, 4, -4.3, 1.5, 14, -3.7],
+    [-12, 6, -3.7, -9, 6.6, 12],
+    [-7, 6, -3.7, -4, 6.6, 12],
+    [-9, 6, -3.7, -7, 6.6, -1],
+    [-9, 6, 1, -7, 6.6, 12]
+  ],
+  "tore": [
+    { "bereich": [-9, 6, -1, -7, 6.6, 1] },
+    { "bereich": [-1.5, 0, -4.3, 1.5, 4, -3.7] }
+  ],
+  "schalter": [{ "auf": [-10.5, 6.6, 8], "tor": 0 }],
+  "licht": [{ "quelle": [-8, 0.5, 0], "richtung": [0, 1, 0] }],
+  "spiegel": [{ "mitte": [-8, 12.5, 0], "normale": [1, -1, 0] }],
+  "augen": [{ "mitte": [4, 12.5, 0], "tor": 1 }],
+  "muscheln": [
+    { "auf": [-10, 0, 8] },
+    { "auf": [-5.5, 6.6, 4] },
+    { "wand": [12, 3, 4], "richtung": [-1, 0, 0] },
+    { "unter": [-10, 6, -2] },
+    { "auf": [-6, 0, -12] },
+    { "auf": [6, 0, -12] },
+    { "unter": [0, 14, -9] },
+    { "wand": [-12, 9, 6], "richtung": [1, 0, 0] },
+    { "auf": [8, 0, 8] },
+    { "wand": [6, 3, -14], "richtung": [0, 0, 1] }
+  ]
+}

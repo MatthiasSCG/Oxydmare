@@ -1,0 +1,48 @@
+{
+  "name": "Kammer der Strömungsfelder",
+  "beschreibung": "Meisterstück von Kapitel 2: sieben Paare. Vorn ein Wirbel mit einer Muschel im Auge. Eine Mittelwand bis zur Decke mit einer Röhre nach hinten und einem Durchgang ganz rechts als Rückweg. Hinten links trägt eine steigende Röhre auf ein Oberdeck, ein Loch im Deck (1,4) führt zurück; hinten rechts drückt eine Strömung zur Mittelwand.",
+  "raum": [-18, 0, -22, 18, 14, 13],
+  "start": [0, 2, 6],
+  "hindernisse": [
+    [-18, 0, -6, 2.6, 14, -5],
+    [5.4, 0, -6, 12, 14, -5],
+    [15, 0, -6, 18, 14, -5],
+    [2.6, 0, -6, 5.4, 1.6, -5],
+    [2.6, 4.4, -6, 5.4, 14, -5],
+
+    [-18, 8, -22, 0, 8.5, -18.7],
+    [-18, 8, -18.7, -4.7, 8.5, -17.3],
+    [-3.3, 8, -18.7, 0, 8.5, -17.3],
+    [-18, 8, -17.3, 0, 8.5, -15.4],
+    [-18, 8, -15.4, -10.4, 8.5, -12.6],
+    [-7.6, 8, -15.4, 0, 8.5, -12.6],
+    [-18, 8, -12.6, 0, 8.5, -6],
+    [0, 8.5, -22, 0.4, 14, -6]
+  ],
+  "roehren": [
+    { "von": [4, 3, -2], "nach": [4, 3, -14] },
+    { "von": [-9, 2, -14], "nach": [-9, 11, -14] }
+  ],
+  "stroemungen": [
+    { "bereich": [7, 0, -22, 18, 8, -6], "richtung": [0, 0, 1], "staerke": 3 }
+  ],
+  "wirbel": [
+    { "mitte": [-9, 4, -1], "achse": [0, 1, 0], "radius": 5, "staerke": 6, "laenge": 8 }
+  ],
+  "muscheln": [
+    { "auf": [-9, 0, -1] },
+    { "auf": [9, 0, 2] },
+    { "wand": [18, 3, 2], "richtung": [-1, 0, 0] },
+    { "unter": [0, 14, 0] },
+    { "auf": [-14, 0, 9] },
+    { "auf": [12, 0, -18] },
+    { "wand": [18, 4, -16], "richtung": [-1, 0, 0] },
+    { "auf": [8, 0, -19] },
+    { "auf": [14, 0, -9] },
+    { "auf": [-14, 8.5, -18] },
+    { "wand": [-18, 11, -10], "richtung": [1, 0, 0] },
+    { "unter": [-6, 14, -12] },
+    { "auf": [-4, 8.5, -9] },
+    { "auf": [-14, 8.5, -7] }
+  ]
+}

@@ -1,0 +1,13 @@
+# Abhängigkeiten und Build-Ergebnisse
+node_modules/
+dist/
+coverage/
+
+# Testberichte
+test-results/
+playwright-report/
+.vitest/
+
+# Betriebssystem
+Thumbs.db
+.DS_Store

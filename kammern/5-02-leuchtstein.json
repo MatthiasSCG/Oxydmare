@@ -1,0 +1,25 @@
+{
+  "name": "Kammer des Steins",
+  "beschreibung": "Einführung von Leuchtstein und Sockel: Über einem flachen Riff rechts vor dem Start schwebt ein Leuchtstein. Die Perle nimmt ihn im Vorbeischweben auf und trägt ihn zum Sockel links vor der Querwand; eingesetzt öffnet er das Tor. Ein Stein, ein Sockel, gefahrlos.",
+  "raum": [-12, 0, -16, 12, 8, 12],
+  "start": [0, 2, 5],
+  "hindernisse": [
+    [-12, 0, -4.3, -1.5, 8, -3.7],
+    [1.5, 0, -4.3, 12, 8, -3.7],
+    [-1.5, 4, -4.3, 1.5, 8, -3.7],
+    [3, 0, 0, 6, 1.5, 3]
+  ],
+  "tore": [{ "bereich": [-1.5, 0, -4.3, 1.5, 4, -3.7] }],
+  "steine": [[4.5, 2.2, 1.5]],
+  "sockel": [{ "mitte": [-4, 0.5, -2.4], "tor": 0 }],
+  "muscheln": [
+    { "auf": [-8, 0, 8] },
+    { "auf": [9, 0, 8] },
+    { "wand": [-12, 3, 2], "richtung": [1, 0, 0] },
+    { "auf": [-6, 0, -12] },
+    { "auf": [6, 0, -12] },
+    { "wand": [12, 2, -10], "richtung": [-1, 0, 0] },
+    { "unter": [-6, 8, 6] },
+    { "auf": [0, 0, -14] }
+  ]
+}

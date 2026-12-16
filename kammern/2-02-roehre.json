@@ -1,0 +1,24 @@
+{
+  "name": "Kammer der Röhre",
+  "beschreibung": "Zeigen der Strömungsröhre: Eine Wand bis zur Decke teilt die Kammer. Links führt eine Röhre hindurch und trägt die Perle nach hinten, rechts ein breiter Durchgang als gewöhnlicher Weg und Rückweg. Die Röhre ist eine Abkürzung, gefahrlos.",
+  "raum": [-14, 0, -18, 14, 9, 12],
+  "start": [0, 2, 5],
+  "hindernisse": [
+    [-14, 0, -6.5, -9.4, 9, -5.5],
+    [-6.6, 0, -6.5, 8, 9, -5.5],
+    [11, 0, -6.5, 14, 9, -5.5],
+    [-9.4, 0, -6.5, -6.6, 1.6, -5.5],
+    [-9.4, 4.4, -6.5, -6.6, 9, -5.5]
+  ],
+  "roehren": [{ "von": [-8, 3, 2], "nach": [-8, 3, -12] }],
+  "muscheln": [
+    { "auf": [-3, 0, 0] },
+    { "auf": [4, 0, 0] },
+    { "auf": [-11, 0, -15] },
+    { "auf": [10, 0, -15] },
+    { "wand": [0, 4, -18], "richtung": [0, 0, 1] },
+    { "auf": [2, 0, -11] },
+    { "wand": [14, 3, -12], "richtung": [-1, 0, 0] },
+    { "unter": [-3, 9, -14] }
+  ]
+}

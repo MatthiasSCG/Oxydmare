@@ -1,0 +1,22 @@
+{
+  "name": "Kammer der Weite",
+  "beschreibung": "Atempause: ein weiter, ruhiger Raum ohne Spalt. Fünf Paare liegen weit verteilt an Boden und Wänden, zwei schlanke Säulen geben Halt für das Gedächtnis.",
+  "raum": [-18, 0, -18, 18, 8, 14],
+  "start": [0, 2, 6],
+  "hindernisse": [
+    [-7, 0, -7, -5.5, 8, -5.5],
+    [5.5, 0, -7, 7, 8, -5.5]
+  ],
+  "muscheln": [
+    { "auf": [-14, 0, 8] },
+    { "auf": [14, 0, 8] },
+    { "auf": [-14, 0, -14] },
+    { "auf": [14, 0, -14] },
+    { "auf": [0, 0, -14] },
+    { "auf": [-8, 0, 0] },
+    { "auf": [8, 0, 0] },
+    { "wand": [-18, 3, -4], "richtung": [1, 0, 0] },
+    { "wand": [18, 3, -4], "richtung": [-1, 0, 0] },
+    { "wand": [0, 5, -18], "richtung": [0, 0, 1] }
+  ]
+}

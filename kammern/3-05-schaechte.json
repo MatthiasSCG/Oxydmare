@@ -1,0 +1,32 @@
+{
+  "name": "Kammer der Schächte",
+  "beschreibung": "Vertiefen: Wechselschalter in der Senkrechten. Zwei Zwischenböden mit je einer Luke teilen die Kammer in drei Stockwerke. Unten öffnet ein Wechselschalter die untere Luke; im Mittelgeschoss schließt ein zweiter sie und öffnet zugleich die obere. Zurück über denselben Schalter.",
+  "raum": [-12, 0, -12, 12, 16, 12],
+  "start": [0, 1.5, 3],
+  "hindernisse": [
+    [-12, 5, -12, -1.5, 6, 12],
+    [1.5, 5, -12, 12, 6, 12],
+    [-1.5, 5, -12, 1.5, 6, -1.5],
+    [-1.5, 5, 1.5, 1.5, 6, 12],
+    [-12, 10, -12, 6, 11, 12],
+    [9, 10, -12, 12, 11, 12],
+    [6, 10, -12, 9, 11, -9],
+    [6, 10, -6, 9, 11, 12]
+  ],
+  "tore": [
+    { "bereich": [-1.5, 5, -1.5, 1.5, 6, 1.5] },
+    { "bereich": [6, 10, -9, 9, 11, -6] }
+  ],
+  "schalter": [
+    { "auf": [-6, 0, 4], "wechselt": [0] },
+    { "auf": [-6, 6, -6], "wechselt": [0, 1] }
+  ],
+  "muscheln": [
+    { "auf": [8, 0, -6] },
+    { "auf": [6, 6, 4] },
+    { "unter": [-8, 10, -8] },
+    { "auf": [-6, 11, -4] },
+    { "auf": [2, 11, 6] },
+    { "unter": [-2, 16, -8] }
+  ]
+}

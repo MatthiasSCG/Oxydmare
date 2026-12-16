@@ -1,0 +1,24 @@
+{
+  "name": "Kammer der Glockensäulen",
+  "beschreibung": "Vertiefen: Glocken auf Säulen verschiedener Höhe. Wer von oben oder von der Seite an eine Glocke auf einer schmalen Säule heranschwebt, muss in allen drei Richtungen langsam sein.",
+  "raum": [-12, 0, -12, 12, 14, 12],
+  "start": [0, 2, 4],
+  "hindernisse": [
+    [-8, 0, -8, -6, 4, -6],
+    [6, 0, -8, 8, 7, -6],
+    [-1, 0, -10, 1, 10, -8],
+    [6, 0, 2, 8, 5, 4]
+  ],
+  "muscheln": [
+    { "auf": [-7, 4, -7], "glocke": true },
+    { "auf": [7, 7, -7], "glocke": true },
+    { "auf": [0, 10, -9], "glocke": true },
+    { "auf": [7, 5, 3], "glocke": true },
+    { "auf": [-8, 0, 4] },
+    { "wand": [-12, 6, 0], "richtung": [1, 0, 0] },
+    { "unter": [-4, 14, -4] },
+    { "auf": [3, 0, -4] },
+    { "wand": [12, 9, -2], "richtung": [-1, 0, 0] },
+    { "unter": [4, 14, 6] }
+  ]
+}

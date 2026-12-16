@@ -1,0 +1,23 @@
+{
+  "name": "Kammer der Spalten",
+  "beschreibung": "Zeigen des Riffspalts: Eine Riffwand bis zur Decke teilt die Kammer, drei Spalte von 1,8, 1,5 und 1,2 Einheiten führen hindurch. Vor der Wand zwei Muscheln zum Aufwärmen, dahinter sechs.",
+  "raum": [-12, 0, -18, 12, 8, 12],
+  "start": [0, 2, 4],
+  "hindernisse": [
+    [-12, 0, -4.5, -7.9, 8, -3.5],
+    [-6.1, 0, -4.5, -0.75, 8, -3.5],
+    [0.75, 0, -4.5, 6.4, 8, -3.5],
+    [7.6, 0, -4.5, 12, 8, -3.5],
+    [-3, 0, -14, 3, 2, -12]
+  ],
+  "muscheln": [
+    { "auf": [-6, 0, 0] },
+    { "auf": [6, 0, 0] },
+    { "auf": [-7, 0, -9] },
+    { "auf": [7, 0, -9] },
+    { "auf": [0, 2, -13] },
+    { "wand": [0, 4, -18], "richtung": [0, 0, 1] },
+    { "wand": [-12, 5, -12], "richtung": [1, 0, 0] },
+    { "wand": [12, 5, -12], "richtung": [-1, 0, 0] }
+  ]
+}

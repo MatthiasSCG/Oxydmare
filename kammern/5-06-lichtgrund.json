@@ -1,0 +1,48 @@
+{
+  "name": "Lichtgrund",
+  "beschreibung": "Meisterstück des Kapitels: Der erste Leuchtstein schwebt über einem Riff rechts vorn, der leere Lichtsockel links. Eingesetzt strahlt er auf eine zugeklappte Spiegelmuschel; aufgeklappt trifft das Licht das Auge vor der Querwand, das Tor öffnet sich. Dahinter wartet der zweite Stein im Westen; im Torsockel vor der Ostwand öffnet er das Tor zum Ostraum mit den letzten Muscheln.",
+  "raum": [-16, 0, -20, 16, 12, 14],
+  "start": [0, 2, 7],
+  "hindernisse": [
+    [-16, 0, -6.3, -1.5, 12, -5.7],
+    [1.5, 0, -6.3, 16, 12, -5.7],
+    [-1.5, 4, -6.3, 1.5, 12, -5.7],
+    [7.7, 0, -20, 8.3, 12, -14],
+    [7.7, 4, -14, 8.3, 12, -11],
+    [7.7, 0, -11, 8.3, 12, -6.3],
+    [-13, 0, 1, -11, 1.5, 3],
+    [4, 0, -2, 6, 1.2, 0],
+    [-12, 0, -16, -9, 2.5, -13]
+  ],
+  "tore": [
+    { "bereich": [-1.5, 0, -6.3, 1.5, 4, -5.7] },
+    { "bereich": [7.7, 0, -14, 8.3, 4, -11] }
+  ],
+  "steine": [
+    [5, 2, -1],
+    [-10.5, 3.3, -14.5]
+  ],
+  "sockel": [
+    { "mitte": [-12, 2, 2], "richtung": [1, 0, 0] },
+    { "mitte": [5, 0.5, -12.5], "tor": 1 }
+  ],
+  "spiegel": [
+    { "mitte": [10, 2, 2], "normale": [-1, 0, -1], "offen": false },
+    { "mitte": [10, 2, -3.5], "normale": [-1, 0, 1] }
+  ],
+  "augen": [{ "mitte": [4, 2, -3.5], "tor": 0 }],
+  "muscheln": [
+    { "auf": [-8, 0, 10] },
+    { "wand": [16, 3, 0], "richtung": [-1, 0, 0] },
+    { "auf": [-7, 0, -2] },
+    { "unter": [-4, 12, 4] },
+    { "auf": [-12, 0, -9] },
+    { "auf": [0, 0, -17] },
+    { "unter": [-4, 12, -14] },
+    { "wand": [-16, 4, -18], "richtung": [1, 0, 0] },
+    { "auf": [12, 0, -17] },
+    { "wand": [16, 3, -10], "richtung": [-1, 0, 0] },
+    { "unter": [12, 12, -9] },
+    { "auf": [11, 0, -12.5] }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Kammer des Glasriffs",
+  "beschreibung": "Meisterstück des Glasriffs: Ein Tor in der Querwand öffnet der Schalter auf dem Sockel vorn. Dahinter liegt links trübes Wasser mit zwei Glocken, rechts eine dritte Glocke im Klaren. Sechs Paare über zwei Räume und alle Höhen.",
+  "raum": [-14, 0, -16, 14, 10, 12],
+  "start": [0, 2, 3],
+  "hindernisse": [
+    [-14, 0, -4.5, -1.5, 10, -3.5],
+    [1.5, 0, -4.5, 14, 10, -3.5],
+    [-1.5, 4, -4.5, 1.5, 10, -3.5],
+    [4, 0, 0, 6, 2, 2]
+  ],
+  "tore": [{ "bereich": [-1.5, 0, -4.5, 1.5, 4, -3.5] }],
+  "schalter": [{ "auf": [5, 2, 1], "tor": 0 }],
+  "dunkelzone": [-14, 0, -16, -4, 10, -6],
+  "muscheln": [
+    { "auf": [-10, 0, -12], "glocke": true },
+    { "auf": [-7, 0, -9], "glocke": true },
+    { "unter": [-11, 10, -8] },
+    { "auf": [8, 0, -12], "glocke": true },
+    { "unter": [6, 10, -9] },
+    { "wand": [14, 4, -12], "richtung": [-1, 0, 0] },
+    { "auf": [0, 0, -14] },
+    { "auf": [-10, 0, 6] },
+    { "wand": [-14, 3, 0], "richtung": [1, 0, 0] },
+    { "auf": [10, 0, 6] },
+    { "unter": [-4, 10, 6] },
+    { "auf": [-8, 0, -1] }
+  ]
+}

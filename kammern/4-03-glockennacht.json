@@ -1,0 +1,18 @@
+{
+  "name": "Kammer der Glockennacht",
+  "beschreibung": "Glocke und Dunkelzone zusammen: Mitten im trüben Wasser hinten stehen zwei Glocken. Wer sich herantastet, muss langsam bleiben, auch wenn er die Glocke erst spät sieht. Eine dritte Glocke steht draußen rechts.",
+  "raum": [-14, 0, -14, 14, 8, 12],
+  "start": [0, 2, 3],
+  "hindernisse": [[-9, 0, -3, -6, 2.5, 0]],
+  "dunkelzone": [-5, 0, -14, 5, 8, -4],
+  "muscheln": [
+    { "auf": [-2, 0, -11], "glocke": true },
+    { "auf": [3, 0, -7], "glocke": true },
+    { "auf": [1, 0, -13] },
+    { "auf": [-10, 0, -8] },
+    { "auf": [10, 0, -8], "glocke": true },
+    { "wand": [-14, 3, 0], "richtung": [1, 0, 0] },
+    { "unter": [9, 8, 4] },
+    { "auf": [-7.5, 2.5, -1.5] }
+  ]
+}
